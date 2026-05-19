@@ -1,0 +1,28 @@
+import tito.*
+import bebidas.*
+
+describe "Tests del estudio de rendimiento de Tito" {
+
+    test "Tito arranca con tereré dosis 0 y rinde el mínimo" {
+        // Tereré dosis 0 -> 0 * 0.1 = 0 -> .max(1) devuelve 1
+        // Velocidad: (1 * 490) / 70 = 7
+        assert.equals(7, tito.velocidad())
+    }
+
+    test "Tito toma Tereré y su rendimiento aumenta" {
+        tito.consumir(50, terere) // 50 * 0.1 = 5 (es mayor a 1, queda 5)
+        // Velocidad: (5 * 490) / 70 = 35
+        assert.equals(35, tito.velocidad())
+    }
+
+    test "Tito toma Whisky y la potencia funciona correctamente" {
+      tito.consumir(2, whisky) // 0.9 ** 2 = 0.81
+      // Velocidad: (0.81 * 490) / 70 = 5.67
+      assert.equals(5.67, tito.velocidad())
+    }
+
+    test "Tito toma Cianuro y su velocidad cae a 0 sin importar la dosis" {
+        tito.consumir(50, cianuro) 
+        assert.equals(0, tito.velocidad())
+    }
+}
